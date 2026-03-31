@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #6a0dad, #c77dff);
+  color: white;
+  text-align: center;
+}
+
+section {
+  display: none;
+  padding: 60px 20px;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: white;
+  color: #6a0dad;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.2);
+  margin: 10px;
+  padding: 20px;
+  border-radius: 15px;
+  width: 150px;
+  cursor: pointer;
+}
+
+/* Gallery */
+.gallery img {
+  width: 150px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+/* Timeline */
+.timeline {
+  max-width: 500px;
+  margin: auto;
+  text-align: left;
+}
+
+.timeline div {
+  margin: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section id="hero" class="active">
+  <h1>Happy Birthday 🎉</h1>
+  <h2>Anges 💜 Everleigh 💜 Angela</h2>
+  <p>I made something for you 😊</p>
+  <button onclick="next('message')">Start 💌</button>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+  <h1>For You 💜</h1>
+  <p>
+    I didn’t know what to give you…<br>
+    so I made this instead.<br><br>
+    You’re someone really special to me 😊
+  </p>
+  <button onclick="next('reasons')">Next ➡️</button>
+</section>
+
+<!-- REASONS -->
+<section id="reasons">
+  <h1>6 Reasons You're Amazing ✨</h1>
+  <div class="cards">
+    <div class="card" onclick="reveal(this,'Your smile can fix my day 💜')">Tap me</div>
+    <div class="card" onclick="reveal(this,'You’re kind even when no one sees it')">Tap me</div>
+    <div class="card" onclick="reveal(this,'You make simple things feel special')">Tap me</div>
+    <div class="card" onclick="reveal(this,'You’re stronger than you think')">Tap me</div>
+    <div class="card" onclick="reveal(this,'Your laugh is my favorite sound')">Tap me</div>
+    <div class="card" onclick="reveal(this,'Being with you just feels right')">Tap me</div>
+  </div>
+  <button onclick="next('memories')">Next ➡️</button>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h1>Memories 📸</h1>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+
+  <div class="timeline">
+    <div>💜 The first time we talked</div>
+    <div>💜 The moment you made me smile randomly</div>
+    <div>💜 When I realized you were different</div>
+  </div>
+
+  <button onclick="next('secret')">Next ➡️</button>
+</section>
+
+<!-- SECRET LOCK -->
+<section id="secret">
+  <h1>🔒 Secret</h1>
+  <p>Only you can open this 💜</p>
+
+  <input type="password" id="pass" placeholder="Enter password">
+  <br>
+  <button onclick="checkPass()">Unlock 💌</button>
+
+  <p id="wrong" style="color:pink;"></p>
+</section>
+
+<!-- SECRET MESSAGE -->
+<section id="secretMessage">
+  <h1>💌 Just for You</h1>
+  <p>
+    I’ve been hiding this…<br><br>
+
+    I like you. A lot.<br>
+    More than I can explain 💜<br><br>
+
+    And I hope… maybe someday,<br>
+    you’ll feel the same 😊
+  </p>
+
+  <button onclick="next('final')">Next ➡️</button>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+  <h1>Final Wish 🎂</h1>
+  <p>
+    I hope you stay happy,<br>
+    and I hope I can be part of your smiles 💜<br><br>
+    — From me 😊
+  </p>
+  <button onclick="confetti()">Celebrate 🎉</button>
+</section>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function next(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function reveal(card, text) {
+  card.innerHTML = text;
+}
+
+/* PASSWORD (change this!) */
+function checkPass() {
+  let input = document.getElementById("pass").value;
+
+  if(input === "everleigh") { // CHANGE PASSWORD HERE
+    next('secretMessage');
+  } else {
+    document.getElementById("wrong").innerText = "Wrong password 💔";
+  }
+}
+
+/* CONFETTI */
+function confetti() {
+  for(let i=0;i<100;i++){
+    let c = document.createElement("div");
+    c.innerHTML="🎉";
+    c.style.position="fixed";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    document.body.appendChild(c);
+
+    let fall=setInterval(()=>{
+      c.style.top=(parseFloat(c.style.top)+5)+"px";
+      if(parseFloat(c.style.top)>window.innerHeight){
+        c.remove();
+        clearInterval(fall);
+      }
+    },30);
+  }
+}
+</script>
+
+</body>
+</html>
